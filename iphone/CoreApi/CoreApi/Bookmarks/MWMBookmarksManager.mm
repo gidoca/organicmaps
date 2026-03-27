@@ -708,10 +708,10 @@ static FileType convertFileTypeToCore(MWMFileType fileType)
   ASSERT(bookmark, ("Invalid bookmark id:", bookmarkId));
 
   auto kmlColor = kmlColorFromBookmarkColor(color);
-  
-  if (bookmark->GetPreferredName() == title.UTF8String && bookmark->GetDescription() == description.UTF8String \
-      && kmlColor != bookmark->GetColor())
-        return; // No changes in bookmark parameters.
+
+  if (bookmark->GetPreferredName() == title.UTF8String && bookmark->GetDescription() == description.UTF8String &&
+      kmlColor != bookmark->GetColor())
+    return;  // No changes in bookmark parameters.
 
   if (kmlColor != bookmark->GetColor())
     self.bm.SetLastEditedBmColor(kmlColor);
@@ -732,7 +732,7 @@ static FileType convertFileTypeToCore(MWMFileType fileType)
 
   auto kmlColor = kmlColorFromBookmarkColor(color);
   if (kmlColor == bookmark->GetColor())
-      return; // New color is the same as existing color. Nothing to update.
+    return;  // New color is the same as existing color. Nothing to update.
 
   self.bm.SetLastEditedBmColor(kmlColor);
   bookmark->SetColor(kmlColor);
