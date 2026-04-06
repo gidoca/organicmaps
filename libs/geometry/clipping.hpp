@@ -22,4 +22,7 @@ using GuidePointsForSmooth = std::vector<std::pair<m2::PointD, m2::PointD>>;
 void ClipPathByRectBeforeSmooth(m2::RectD const & rect, std::vector<m2::PointD> const & path,
                                 GuidePointsForSmooth & guidePoints,
                                 std::vector<std::vector<m2::PointD>> & clippedPaths);
+
+/// @pre We know for sure that rect and spl.GetRect() intersect.
+bool IsRealIntersect(m2::RectD const & rect, m2::Spline const & spl);
 }  // namespace m2
