@@ -1,11 +1,11 @@
-#import "UIColor+MapsMeColor.h"
+#import "UIColor+Colors.h"
 
 static UIColor * NamedColor(NSString * name)
 {
   return [UIColor colorNamed:name inBundle:NSBundle.mainBundle compatibleWithTraitCollection:nil];
 }
 
-@implementation UIColor (MapsMeColor)
+@implementation UIColor (Colors)
 
 // hex string without #
 + (UIColor *)colorFromHexString:(NSString *)hexString
