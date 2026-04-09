@@ -4,6 +4,7 @@
 #include "drape/batcher.hpp"
 
 #include "geometry/clipping.hpp"
+#include "geometry/mercator.hpp"
 
 namespace df
 {
@@ -132,10 +133,12 @@ void UserMarkGenerator::UpdateIndex(kml::MarkGroupId groupId)
         }
         else  // Fallback to the approx covering, avoiding O(tilesCount * segsCount) complexity.
         {
-          auto const & path = spline->GetPath();
-          for (size_t i = 1; i < path.size(); ++i)
-            CalcTilesCoverage(m2::RectD(path[i - 1], path[i]), zoomLevel,
-                              [&](int x, int y) { tiles.emplace(x, y, zoomLevel); });
+          double const maxLength = mercator::Bounds::kRangeX / (1 << (zoomLevel - 1));
+          m2::ForEachSection(*spline, maxLength, [&](m2::PointD const & p1, m2::PointD const & p2)
+          {
+            CalcTilesCoverage(m2::RectD(p1, p2), zoomLevel,
+                              [&](int tileX, int tileY) { tiles.emplace(tileX, tileY, zoomLevel); });
+          });
         }
       }
     }
