@@ -1,0 +1,19 @@
+plugins {
+  id 'com.android.library'
+}
+
+apply from: "${rootProject.rootDir}/groovy/common-config.gradle"
+
+android {
+  namespace 'app.organicmaps.pebble'
+}
+
+dependencies {
+  implementation project(':sdk')
+
+  implementation libs.androidx.annotation
+
+  implementation 'com.getpebble:pebblekit:4.0.1'
+
+  testImplementation libs.androidx.junit
+}

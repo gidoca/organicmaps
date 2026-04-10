@@ -40,6 +40,7 @@ import app.organicmaps.sdk.util.Assert;
 import app.organicmaps.sdk.util.Config;
 import app.organicmaps.sdk.util.Graphics;
 import app.organicmaps.sdk.util.log.Logger;
+import app.organicmaps.pebble.PebbleService;
 
 public class NavigationService extends Service implements LocationListener
 {
@@ -185,6 +186,7 @@ public class NavigationService extends Service implements LocationListener
     Logger.i(TAG);
 
     mNotificationBuilder = null;
+    PebbleService.stop();
     sOrganicMaps.getLocationHelper().removeListener(this);
     TtsPlayer.INSTANCE.stop();
 
@@ -252,6 +254,9 @@ public class NavigationService extends Service implements LocationListener
 
     // Subscribe to location updates. This call is idempotent.
     locationHelper.addListener(this);
+
+    // Start Pebble watch companion for route display.
+    PebbleService.start(getApplicationContext(), locationHelper);
 
     // Restart the location with more frequent refresh interval for navigation.
     locationHelper.restartWithNewMode();
